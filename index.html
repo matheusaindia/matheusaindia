@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeuRepositorio / meu-projeto-js</title>
+    <title>GovBR / formularios-inss-2026</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -56,13 +56,18 @@
             border-bottom: 1px solid var(--border-color);
             padding: 16px 0;
         }
+        .nav-container-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
         .nav-left {
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 16px;
         }
-        .logo { font-size: 24px; color: var(--text-primary); }
+        .logo { font-size: 24px; color: #58a6ff; }
         .repo-owner { color: var(--accent-blue); }
         .repo-name { font-weight: 600; }
         .slash { color: var(--text-secondary); }
@@ -102,7 +107,7 @@
         }
         .tab-btn.active {
             font-weight: 600;
-            border-bottom-color: #f78166; /* Linha laranja clássica do GitHub */
+            border-bottom-color: #f78166;
         }
         .counter {
             background-color: #30363d;
@@ -123,30 +128,53 @@
             gap: 24px;
         }
 
-        /* BARRA DE AÇÕES (BRANCH E DOWNLOAD) */
+        /* BARRA DE BUSCA E FILTROS */
         .actions-bar {
             display: flex;
             justify-content: space-between;
+            gap: 12px;
             margin-bottom: 16px;
         }
-        .branch-selector, .btn-code {
+        .search-box {
+            position: relative;
+            flex-grow: 1;
+            max-width: 450px;
+        }
+        .search-input {
+            width: 100%;
             background-color: var(--bg-secondary);
             border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 6px 12px 6px 36px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        .btn-zip {
+            background-color: var(--accent-green);
+            border: 1px solid rgba(240,246,252,0.1);
             padding: 5px 12px;
             border-radius: 6px;
             cursor: pointer;
-            color: var(--text-primary);
+            color: white;
             font-weight: 500;
             display: flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
-        .btn-code {
-            background-color: var(--accent-green);
-            border-color: rgba(240,246,252,0.1);
-            color: white;
-        }
-        .btn-code:hover { background-color: #2ea44f; }
+        .btn-zip:hover { background-color: #2ea44f; }
 
         /* TABELA DE ARQUIVOS */
         .files-box {
@@ -170,31 +198,45 @@
             align-items: center;
             gap: 10px;
         }
-        .avatar {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-        }
-        .author-name {
-            color: var(--text-primary);
+        .institution-tag {
+            background-color: rgba(56, 139, 253, 0.1);
+            color: var(--accent-blue);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 139, 253, 0.2);
             font-weight: 600;
         }
+        
+        /* Lista de linhas */
         .file-row {
             display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
-            padding: 10px 16px;
+            grid-template-columns: 1.5fr 2fr 0.8fr;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
             align-items: center;
         }
         .file-row:last-child { border-bottom: none; }
         .file-row:hover { background-color: var(--bg-secondary); }
         
-        .file-name { color: var(--text-primary); cursor: pointer; display: flex; align-items: center; }
-        .file-name:hover { color: var(--accent-blue); text-decoration: underline;}
-        .folder-icon { color: #54aeff; margin-right: 8px; }
-        .file-icon { color: var(--text-secondary); margin-right: 8px; }
-        .file-commit { color: var(--text-secondary); padding-right: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .file-time { color: var(--text-secondary); text-align: right; }
+        .file-name { color: var(--text-primary); font-weight: 500; display: flex; align-items: center; }
+        .pdf-icon { color: #f85149; margin-right: 8px; font-size: 16px; }
+        .file-commit { color: var(--text-secondary); padding-right: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+        .file-actions { text-align: right; }
+        .btn-download {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--accent-blue);
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-download:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+        }
 
         /* CARD DO README */
         .readme-box {
@@ -214,23 +256,31 @@
         .readme-body {
             padding: 32px;
         }
-        .readme-body h1 { border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 16px; font-size: 28px; }
-        .readme-body h3 { margin: 24px 0 8px 0; font-size: 18px; }
-        .readme-body p { color: var(--text-primary); margin-bottom: 16px; }
-        .readme-body ul { padding-left: 20px; color: var(--text-primary); }
-        .readme-body li { margin-bottom: 4px; }
+        .readme-body h1 { border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 16px; font-size: 24px; color: #fff; }
+        .readme-body h3 { margin: 24px 0 8px 0; font-size: 16px; }
+        .readme-body p { color: var(--text-primary); margin-bottom: 14px; font-size: 14px; }
+        .readme-body ul { padding-left: 20px; color: var(--text-primary); margin-bottom: 14px; }
+        .readme-body li { margin-bottom: 6px; }
+        .alert-box {
+            background-color: rgba(218, 142, 24, 0.1);
+            border: 1px solid rgba(218, 142, 24, 0.3);
+            padding: 12px;
+            border-radius: 6px;
+            color: #e3b341;
+            margin-bottom: 16px;
+        }
 
-        /* COLUNA LATERAL (ABOUT / LANGUAGES) */
+        /* COLUNA LATERAL */
         .about-section, .languages-section {
             padding-bottom: 16px;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 16px;
         }
-        .about-section h3, .languages-section h3 { margin-bottom: 12px; font-size: 16px; font-weight: 600; }
-        .repo-desc { margin-bottom: 12px; color: var(--text-primary); }
-        .about-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--text-secondary); }
+        .about-section h3, .languages-section h3 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+        .repo-desc { margin-bottom: 12px; color: var(--text-primary); font-size: 13px; }
+        .about-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--text-secondary); font-size: 13px; }
 
-        /* GRÁFICO DE IDIOMAS */
+        /* GRÁFICO DE CATEGORIAS */
         .lang-bar {
             display: flex;
             height: 8px;
@@ -239,45 +289,42 @@
             margin-bottom: 12px;
             background-color: #30363d;
         }
-        .bar-html { background-color: #e34c26; }
-        .bar-css { background-color: #563d7c; }
-        .bar-js { background-color: #f1e05a; }
+        .cat-prev { background-color: #58a6ff; }
+        .cat-assist { background-color: #388bfd; }
+        .cat-declara { background-color: #563d7c; }
         
-        .lang-list { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
-        .lang-list li { display: flex; align-items: center; font-size: 12px; font-weight: 500; }
+        .lang-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .lang-list li { display: flex; align-items: center; font-size: 12px; color: var(--text-secondary); }
         .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-        .html-dot { background-color: #e34c26; }
-        .css-dot { background-color: #563d7c; }
-        .js-dot { background-color: #f1e05a; }
+        .dot-prev { background-color: #58a6ff; }
+        .dot-assist { background-color: #388bfd; }
+        .dot-declara { background-color: #563d7c; }
 
-        /* CONTROLE DE EXIBIÇÃO DE ABAS REATIVAS */
+        /* VISTAS DE OUTRAS ABAS */
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         .blank-state { text-align: center; padding: 80px 20px; color: var(--text-secondary); }
         .large-icon { font-size: 48px; margin-bottom: 16px; color: #30363d; }
         .blank-state h2 { color: var(--text-primary); margin-bottom: 8px; }
 
-        /* ==========================================================================
-           REGRAS DE RESPONSIVIDADE (MOBILE-FIRST ADAPTATIONS)
-           ========================================================================== */
+        /* RESPONSIVIDADE */
         @media (max-width: 768px) {
             .repo-content-layout {
-                grid-template-columns: 1fr; /* Muda grid para coluna única */
+                grid-template-columns: 1fr;
             }
-            
             .file-row {
-                grid-template-columns: 1fr 1fr; /* Oculta a descrição do commit */
+                grid-template-columns: 1.2fr 1fr;
             }
             .file-commit { display: none; }
-            
-            .readme-body {
-                padding: 16px;
-            }
-            
             .right-col {
-                order: -1; /* Joga a seção "About" para o topo em telas mobile */
-                border-bottom: 1px solid var(--border-color);
-                padding-bottom: 8px;
+                order: -1;
+            }
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                max-width: 100%;
             }
         }
     </style>
@@ -285,12 +332,12 @@
 <body>
 
     <header class="navbar">
-        <div class="nav-container">
+        <div class="nav-container nav-container-flex">
             <div class="nav-left">
-                <i class="fa-brands fa-github logo"></i>
-                <span class="repo-owner">MeuRepositorio</span>
+                <i class="fa-solid fa-file-pdf logo"></i>
+                <span class="repo-owner">GovBR</span>
                 <span class="slash">/</span>
-                <span class="repo-name">meu-projeto-js</span>
+                <span class="repo-name">formularios-inss-2026</span>
                 <span class="badge">Public</span>
             </div>
         </div>
@@ -299,13 +346,13 @@
     <nav class="repo-navigation">
         <div class="nav-container">
             <button class="tab-btn active" data-tab="code">
-                <i class="fa-solid fa-code"></i> Code
+                <i class="fa-solid fa-folder-open"></i> Documentos
             </button>
-            <button class="tab-btn" data-tab="issues">
-                <i class="fa-regular fa-circle-dot"></i> Issues <span class="counter">3</span>
+            <button class="tab-btn" data-tab="updates">
+                <i class="fa-solid fa-clock-rotate-left"></i> Atualizações <span class="counter">2026</span>
             </button>
-            <button class="tab-btn" data-tab="pulls">
-                <i class="fa-solid fa-code-pull-request"></i> Pull Requests <span class="counter">1</span>
+            <button class="tab-btn" data-tab="help">
+                <i class="fa-regular fa-circle-question"></i> Instruções de Envio
             </button>
         </div>
     </nav>
@@ -316,40 +363,61 @@
             <div class="repo-content-layout">
                 
                 <div class="left-col">
+                    
                     <div class="actions-bar">
-                        <div class="branch-selector">
-                            <i class="fa-solid fa-code-branch"></i>
-                            <span>main</span>
-                            <i class="fa-solid fa-caret-down"></i>
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="repo-search" class="search-input" placeholder="Buscar formulário ou benefício (ex: Idoso, Maternidade)...">
                         </div>
-                        <button class="btn-code"><i class="fa-solid fa-download"></i> Code</button>
+                        <button class="btn-zip" onclick="alert('Baixando pacote completo com todos os PDFs atualizados do INSS para 2026.')">
+                            <i class="fa-solid fa-file-zipper"></i> Baixar Todos (.zip)
+                        </button>
                     </div>
 
                     <div class="files-box">
                         <div class="files-header">
                             <div class="author-info">
-                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=40&h=40&q=80" alt="Avatar" class="avatar">
-                                <span class="author-name">vitor-codes</span>
-                                <span class="commit-msg">Update README.md and layout fixes</span>
+                                <span class="institution-tag">Dataprev / INSS</span>
+                                <span class="commit-msg" style="color: var(--text-primary); font-size: 13px;">Compilado Oficial de Modelos de Requerimentos</span>
                             </div>
-                            <span class="commit-date">há 2 horas</span>
+                            <span class="commit-date" style="font-size: 12px;">Ref. Junho 2026</span>
                         </div>
                         
-                        <div class="files-body">
-                            <div class="file-row">
-                                <div class="file-name"><i class="fa-solid fa-folder folder-icon"></i> src</div>
-                                <div class="file-commit">Adiciona lógicas e funções básicas</div>
-                                <div class="file-time">há 3 dias</div>
+                        <div class="files-body" id="files-list">
+                            <div class="file-row" data-name="requerimento aposentadoria por idade tempo de contribuicao">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> requ_aposentadoria_2026.pdf</div>
+                                <div class="file-commit">Requerimento de Aposentadoria (Idade/Tempo de Contribuição)</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
                             </div>
-                            <div class="file-row">
-                                <div class="file-name"><i class="fa-solid fa-file-code file-icon"></i> index.html</div>
-                                <div class="file-commit">Modulariza aplicação em arquivo único</div>
-                                <div class="file-time">há 1 hora</div>
+                            <div class="file-row" data-name="salario maternidade requerimento urbano rural">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> salario_maternidade_2026.pdf</div>
+                                <div class="file-commit">Pedido de Salário-Maternidade (Urbano ou Rural)</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
                             </div>
-                            <div class="file-row">
-                                <div class="file-name"><i class="fa-solid fa-file-markdown file-icon"></i> README.md</div>
-                                <div class="file-commit">Melhora a documentação do projeto</div>
-                                <div class="file-time">há 12 min</div>
+                            <div class="file-row" data-name="bpc loas idoso deficiencia beneficio assistencial">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> requerimento_bpc_loas.pdf</div>
+                                <div class="file-commit">Formulário de Benefício Assistencial (BPC - Idoso / Deficiência)</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
+                            </div>
+                            <div class="file-row" data-name="declaracao composicao familiar renda per capita">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> composicao_familiar_bpc.pdf</div>
+                                <div class="file-commit">Declaração de Composição e Renda Familiar para o CadÚnico</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
+                            </div>
+                            <div class="file-row" data-name="auxilio incapacidade temporaria doenca pericia medica">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> auxilio_incapacidade_doenca.pdf</div>
+                                <div class="file-commit">Requerimento de Auxílio por Incapacidade Temporária (Antigo Auxílio-Doença)</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
+                            </div>
+                            <div class="file-row" data-name="pensao por morte conjuge dependentes">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> pensao_por_morte_2026.pdf</div>
+                                <div class="file-commit">Requerimento de Pensão por Morte e Declaração de Dependentes</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
+                            </div>
+                            <div class="file-row" data-name="procuracao inss representacao legal">
+                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> modelo_procuracao_inss.pdf</div>
+                                <div class="file-commit">Modelo de Procuração para Representação Legal e Recebimento</div>
+                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
                             </div>
                         </div>
                     </div>
@@ -359,13 +427,19 @@
                             <i class="fa-solid fa-book-open"></i> README.md
                         </div>
                         <div class="readme-body">
-                            <h1>🚀 Meu Repositório Customizado</h1>
-                            <p>Seja bem-vindo! Este projeto simula fielmente a interface limpa e responsiva de um repositório do GitHub.</p>
-                            <h3>Recursos inclusos:</h3>
+                            <h1>📋 Central de Requerimentos INSS 2026</h1>
+                            
+                            <div class="alert-box">
+                                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Atenção:</strong> A partir de 2026, todos os formulários físicos devem conter obrigatoriamente o preenchimento digital ou letras de forma legíveis sem rasuras, acompanhados da validação do CPF do requerente.
+                            </div>
+
+                            <p>Este repositório reúne os arquivos oficiais em formato PDF editável necessários para a solicitação presencial (nas agências) ou para anexar digitalmente via plataforma <strong>Meu INSS</strong>.</p>
+                            
+                            <h3>💡 Como utilizar os documentos:</h3>
                             <ul>
-                                <li>Design Dark integrado usando paleta nativa do GitHub.</li>
-                                <li>Arquitetura em arquivo único para portabilidade máxima.</li>
-                                <li>Layout totalmente adaptável para dispositivos móveis e desktops.</li>
+                                <li>Faça o download do PDF correspondente ao serviço previdenciário ou assistencial desejado.</li>
+                                <li>Preencha os campos de identificação do segurado, terceiros (se houver) e canais de contato atualizados.</li>
+                                <li>Envie os anexos diretamente pelo aplicativo ou portal <code>meu.inss.gov.br</code> para acelerar a análise técnica da concessão.</li>
                             </ul>
                         </div>
                     </div>
@@ -373,24 +447,24 @@
 
                 <aside class="right-col">
                     <div class="about-section">
-                        <h3>About</h3>
-                        <p class="repo-desc">Repositório construído puramente com HTML estático e CSS flexível para criação de portfólios rápidos.</p>
-                        <div class="about-item"><i class="fa-solid fa-link"></i> <a href="#" target="_blank">meu-link.vercel.app</a></div>
-                        <div class="about-item"><i class="fa-solid fa-star"></i> <span>42 stars</span></div>
-                        <div class="about-item"><i class="fa-solid fa-eye"></i> <span>5 watching</span></div>
+                        <h3>Sobre o Repositório</h3>
+                        <p class="repo-desc">Hub Centralizado para triagem rápida de modelos de declaração e formulários do Instituto Nacional do Seguro Social.</p>
+                        <div class="about-item"><i class="fa-solid fa-globe"></i> <a href="https://www.gov.br/inss" target="_blank">gov.br/inss</a></div>
+                        <div class="about-item"><i class="fa-solid fa-shield-halved"></i> <span>Ambiente Seguro</span></div>
+                        <div class="about-item"><i class="fa-solid fa-check-double"></i> <span>Homologado 2026</span></div>
                     </div>
                     
                     <div class="languages-section">
-                        <h3>Languages</h3>
+                        <h3>Divisão por Categoria</h3>
                         <div class="lang-bar">
-                            <span class="bar-html" style="width: 70%"></span>
-                            <span class="bar-css" style="width: 20%"></span>
-                            <span class="bar-js" style="width: 10%"></span>
+                            <span class="cat-prev" style="width: 55%"></span>
+                            <span class="cat-assist" style="width: 30%"></span>
+                            <span class="cat-declara" style="width: 15%"></span>
                         </div>
                         <ul class="lang-list">
-                            <li><span class="dot html-dot"></span> HTML 70.0%</li>
-                            <li><span class="dot css-dot"></span> CSS 20.0%</li>
-                            <li><span class="dot js-dot"></span> JavaScript 10.0%</li>
+                            <li><span class="dot dot-prev"></span> Previdenciários (55%)</li>
+                            <li><span class="dot dot-assist"></span> Assistenciais / BPC (30%)</li>
+                            <li><span class="dot dot-declara"></span> Procurações e Declarações (15%)</li>
                         </ul>
                     </div>
                 </aside>
@@ -398,19 +472,19 @@
             </div>
         </section>
 
-        <section id="issues" class="tab-content">
+        <section id="updates" class="tab-content">
             <div class="blank-state">
-                <i class="fa-regular fa-circle-dot large-icon"></i>
-                <h2>Bem-vindo às Issues</h2>
-                <p>Nenhuma pendência ou bug em aberto encontrado neste projeto atualmente.</p>
+                <i class="fa-solid fa-clock-rotate-left large-icon"></i>
+                <h2>Histórico de Mudanças em 2026</h2>
+                <p>Os formulários foram revisados para atender aos novos tetos de contribuição e regras de transição previdenciária estabelecidas para o ano corrente.</p>
             </div>
         </section>
 
-        <section id="pulls" class="tab-content">
+        <section id="help" class="tab-content">
             <div class="blank-state">
-                <i class="fa-solid fa-code-pull-request large-icon"></i>
-                <h2>Não há Pull Requests</h2>
-                <p>Ramificações modificadas enviadas para mesclagem aparecerão listadas aqui.</p>
+                <i class="fa-regular fa-circle-question large-icon"></i>
+                <h2>Passo a Passo para Envio Digital</h2>
+                <p>1. Acesse o Meu INSS > 2. Clique em "Novo Pedido" > 3. Digite o nome do benefício > 4. Anexe o formulário PDF preenchido e assinado junto aos seus documentos pessoais.</p>
             </div>
         </section>
 
@@ -418,23 +492,39 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            // Lógica das Abas (Tabs)
             const tabs = document.querySelectorAll(".tab-btn");
             const contents = document.querySelectorAll(".tab-content");
 
             tabs.forEach(tab => {
                 tab.addEventListener("click", () => {
-                    // Remove estado ativo de todas as abas superiores
                     tabs.forEach(t => t.classList.remove("active"));
                     tab.classList.add("active");
 
-                    // Esconde todos os containers inferiores
                     contents.forEach(content => content.classList.remove("active"));
                     
-                    // Exibe apenas o container associado ao id da aba clicada
                     const targetTab = tab.getAttribute("data-tab");
                     const targetContent = document.getElementById(targetTab);
                     if (targetContent) {
                         targetContent.classList.add("active");
+                    }
+                });
+            });
+
+            // Lógica de Filtro / Busca em Tempo Real nos Formulários
+            const searchInput = document.getElementById("repo-search");
+            const fileRows = document.querySelectorAll("#files-list .file-row");
+
+            searchInput.addEventListener("input", (e) => {
+                const term = e.target.value.toLowerCase().trim();
+
+                fileRows.forEach(row => {
+                    const searchData = row.getAttribute("data-name");
+                    // Se o termo constar nos atributos de busca, exibe o arquivo, caso contrário oculta
+                    if (searchData.includes(term)) {
+                        row.style.display = "grid";
+                    } else {
+                        row.style.display = "none";
                     }
                 });
             });
