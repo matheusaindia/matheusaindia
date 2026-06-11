@@ -3,530 +3,583 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GovBR / formularios-inss-2026</title>
+    <title>Explorador de Arquivos do Windows - Modern UI</title>
+    <!-- Ícones modernos (FontAwesome) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         /* ==========================================================================
-           VARIÁVEIS DE CORES (TEMA ESCURO DO GITHUB)
+           VARIÁVEIS DE DESIGN E PALETA CORES (WINDOWS 11 DARK / FLUENT DESIGN)
            ========================================================================== */
         :root {
-            --bg-main: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-header: #010409;
-            --border-color: #30363d;
-            --text-primary: #c9d1d9;
-            --text-secondary: #8b949e;
-            --accent-blue: #58a6ff;
-            --accent-green: #238636;
-            --badge-bg: rgba(56, 139, 253, 0.15);
+            --win-bg: #1c1c1c;
+            --win-sidebar: #202020;
+            --win-main: #272727;
+            --win-border: rgba(255, 255, 255, 0.08);
+            --win-accent: #0078d4;
+            --win-accent-hover: #1086de;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --hover-bg: rgba(255, 255, 255, 0.06);
+            --selected-bg: rgba(0, 120, 212, 0.15);
+            --selected-border: #0078d4;
+            --danger: #e81123;
         }
 
-        /* RESET PADRÃO */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            user-select: none;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        a {
-            color: var(--accent-blue);
-            text-decoration: none;
-        }
-        a:hover { text-decoration: underline; }
-
-        /* CONTAINERS */
-        .nav-container, .main-container {
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        /* HEADER / NAVBAR */
-        .navbar {
-            background-color: var(--bg-header);
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 0;
-        }
-        .nav-container-flex {
+            background-color: var(--win-bg);
+            color: var(--text-main);
+            height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            overflow: hidden;
         }
-        .nav-left {
+
+        /* CONTAINER PRINCIPAL */
+        .window-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background-color: var(--win-main);
+        }
+
+        /* ==========================================================================
+           BARRA LATERAL (SIDEBAR) - RESPONSIVA
+           ========================================================================== */
+        .sidebar {
+            width: 260px;
+            background-color: var(--win-sidebar);
+            border-right: 1px solid var(--win-border);
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin: 16px 8px 8px 8px;
+        }
+
+        .nav-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: background 0.15s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--hover-bg);
+        }
+        .nav-item.active {
+            color: var(--win-accent);
+            background-color: rgba(0, 120, 212, 0.1);
+        }
+
+        .nav-item i {
             font-size: 16px;
+            width: 20px;
+            text-align: center;
         }
-        .logo { font-size: 24px; color: #58a6ff; }
-        .repo-owner { color: var(--accent-blue); }
-        .repo-name { font-weight: 600; }
-        .slash { color: var(--text-secondary); }
-        .badge {
-            border: 1px solid var(--border-color);
-            padding: 2px 7px;
-            border-radius: 20px;
-            font-size: 12px;
-            color: var(--text-secondary);
+        .nav-item i.fa-folder { color: #ffca28; }
+        .nav-item i.fa-desktop { color: #42a5f5; }
+        .nav-item i.fa-clock { color: #26a69a; }
+
+        /* ==========================================================================
+           PAINEL DE CONTEÚDO PRINCIPAL (DIREITA)
+           ========================================================================== */
+        .main-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        /* NAVEGAÇÃO POR ABAS */
-        .repo-navigation {
-            background-color: var(--bg-header);
-            border-bottom: 1px solid var(--border-color);
+        /* BARRA SUPERIOR DE FERRAMENTAS E BUSCA */
+        .toolbar {
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--win-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background-color: rgba(32, 32, 32, 0.5);
+            backdrop-filter: blur(20px);
         }
-        .repo-navigation .nav-container {
+
+        .action-group {
             display: flex;
             gap: 8px;
-            overflow-x: auto;
         }
-        .tab-btn {
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            padding: 14px 12px;
-            font-size: 14px;
+
+        .btn-action {
+            background-color: var(--hover-bg);
+            border: 1px solid var(--win-border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
-            border-bottom: 2px solid transparent;
-            white-space: nowrap;
-        }
-        .tab-btn:hover {
-            border-bottom-color: #8b949e;
-        }
-        .tab-btn.active {
-            font-weight: 600;
-            border-bottom-color: #f78166;
-        }
-        .counter {
-            background-color: #30363d;
-            padding: 2px 6px;
-            border-radius: 10px;
-            font-size: 12px;
-            color: var(--text-primary);
+            gap: 8px;
+            transition: all 0.15s;
         }
 
-        /* CONTEÚDO PRINCIPAL (GRID) */
-        .main-container {
-            padding-top: 24px;
-            padding-bottom: 40px;
-        }
-        .repo-content-layout {
-            display: grid;
-            grid-template-columns: 3fr 1fr;
-            gap: 24px;
+        .btn-action:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
         }
 
-        /* BARRA DE BUSCA E FILTROS */
-        .actions-bar {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 16px;
+        .btn-action.primary {
+            background-color: var(--win-accent);
+            border-color: transparent;
         }
-        .search-box {
+        .btn-action.primary:hover {
+            background-color: var(--win-accent-hover);
+        }
+
+        /* Caixa de busca */
+        .search-container {
             position: relative;
-            flex-grow: 1;
-            max-width: 450px;
+            width: 280px;
         }
+
         .search-input {
             width: 100%;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
+            background-color: var(--win-sidebar);
+            border: 1px solid var(--win-border);
             border-radius: 6px;
-            padding: 6px 12px 6px 36px;
-            color: var(--text-primary);
-            font-size: 14px;
+            padding: 8px 12px 8px 36px;
+            color: var(--text-main);
+            font-size: 13px;
         }
+
         .search-input:focus {
             outline: none;
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+            border-color: var(--win-accent);
+            box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.3);
         }
-        .search-icon {
+
+        .search-container i {
             position: absolute;
             left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--text-secondary);
+            color: var(--text-muted);
+            font-size: 13px;
         }
-        .btn-zip {
-            background-color: var(--accent-green);
-            border: 1px solid rgba(240,246,252,0.1);
-            padding: 5px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            color: white;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-        .btn-zip:hover { background-color: #2ea44f; }
 
-        /* TABELA DE ARQUIVOS */
-        .files-box {
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            background-color: var(--bg-main);
-            overflow: hidden;
-            margin-bottom: 20px;
+        /* INPUT DE UPLOAD INVISÍVEL */
+        #file-upload-input {
+            display: none;
         }
-        .files-header {
-            background-color: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-secondary);
+
+        /* ESPAÇO DA GRADE DE ARQUIVOS */
+        .content-view {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
         }
-        .author-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .institution-tag {
-            background-color: rgba(56, 139, 253, 0.1);
-            color: var(--accent-blue);
-            font-size: 11px;
-            padding: 2px 8px;
-            border-radius: 12px;
-            border: 1px solid rgba(56, 139, 253, 0.2);
-            font-weight: 600;
-        }
-        
-        /* Lista de linhas */
-        .file-row {
+
+        /* GRID RESPONSIVO DE GRID/CARDS */
+        .file-grid {
             display: grid;
-            grid-template-columns: 1.5fr 2fr 0.8fr;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-            align-items: center;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 16px;
         }
-        .file-row:last-child { border-bottom: none; }
-        .file-row:hover { background-color: var(--bg-secondary); }
-        
-        .file-name { color: var(--text-primary); font-weight: 500; display: flex; align-items: center; }
-        .pdf-icon { color: #f85149; margin-right: 8px; font-size: 16px; }
-        .file-commit { color: var(--text-secondary); padding-right: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
-        .file-actions { text-align: right; }
-        .btn-download {
-            background-color: #21262d;
-            border: 1px solid var(--border-color);
-            padding: 4px 10px;
-            border-radius: 6px;
-            color: var(--accent-blue);
-            font-size: 12px;
+
+        /* ESTILO DO ITEM (PASTA OU ARQUIVO) */
+        .file-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 16px 8px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: 500;
-        }
-        .btn-download:hover {
-            background-color: #30363d;
-            border-color: #8b949e;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            position: relative;
         }
 
-        /* CARD DO README */
-        .readme-box {
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            background-color: var(--bg-main);
+        .file-item:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--win-border);
         }
-        .readme-header {
-            padding: 12px 16px;
-            background-color: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-            font-weight: 600;
+
+        .file-item.selected {
+            background-color: var(--selected-bg);
+            border-color: var(--selected-border);
+        }
+
+        .item-icon {
+            font-size: 44px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+        }
+
+        .item-icon.folder { color: #ffa000; }
+        .item-icon.pdf { color: #f44336; }
+
+        .item-name {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-main);
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 4px;
+        }
+
+        /* MENU FLUTUANTE DE OPÇÕES AO CLICAR */
+        .context-options {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            opacity: 0;
+            display: flex;
+            gap: 4px;
+            transition: opacity 0.15s;
+        }
+
+        .file-item:hover .context-options {
+            opacity: 1;
+        }
+
+        .btn-opt {
+            background: rgba(32, 32, 32, 0.8);
+            border: 1px solid var(--win-border);
+            color: var(--text-main);
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            font-size: 11px;
+            cursor: pointer;
         }
-        .readme-body {
-            padding: 32px;
+        .btn-opt:hover { background: var(--win-accent); }
+        .btn-opt.delete:hover { background: var(--danger); }
+
+        /* ESTADO VAZIO */
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            height: 60%;
+            text-align: center;
         }
-        .readme-body h1 { border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 16px; font-size: 24px; color: #fff; }
-        .readme-body h3 { margin: 24px 0 8px 0; font-size: 16px; }
-        .readme-body p { color: var(--text-primary); margin-bottom: 14px; font-size: 14px; }
-        .readme-body ul { padding-left: 20px; color: var(--text-primary); margin-bottom: 14px; }
-        .readme-body li { margin-bottom: 6px; }
-        .alert-box {
-            background-color: rgba(218, 142, 24, 0.1);
-            border: 1px solid rgba(218, 142, 24, 0.3);
-            padding: 12px;
-            border-radius: 6px;
-            color: #e3b341;
-            margin-bottom: 16px;
+        .empty-state i { font-size: 48px; margin-bottom: 16px; color: rgba(255,255,255,0.05); }
+
+        /* BOTAO MENU HAMBÚRGUER MOBILE */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 20px;
+            cursor: pointer;
         }
 
-        /* COLUNA LATERAL */
-        .about-section, .languages-section {
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-color);
-            margin-bottom: 16px;
-        }
-        .about-section h3, .languages-section h3 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
-        .repo-desc { margin-bottom: 12px; color: var(--text-primary); font-size: 13px; }
-        .about-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--text-secondary); font-size: 13px; }
-
-        /* GRÁFICO DE CATEGORIAS */
-        .lang-bar {
-            display: flex;
-            height: 8px;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-bottom: 12px;
-            background-color: #30363d;
-        }
-        .cat-prev { background-color: #58a6ff; }
-        .cat-assist { background-color: #388bfd; }
-        .cat-declara { background-color: #563d7c; }
-        
-        .lang-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-        .lang-list li { display: flex; align-items: center; font-size: 12px; color: var(--text-secondary); }
-        .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-        .dot-prev { background-color: #58a6ff; }
-        .dot-assist { background-color: #388bfd; }
-        .dot-declara { background-color: #563d7c; }
-
-        /* VISTAS DE OUTRAS ABAS */
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .blank-state { text-align: center; padding: 80px 20px; color: var(--text-secondary); }
-        .large-icon { font-size: 48px; margin-bottom: 16px; color: #30363d; }
-        .blank-state h2 { color: var(--text-primary); margin-bottom: 8px; }
-
-        /* RESPONSIVIDADE */
+        /* ==========================================================================
+           REGRAS DE RESPONSIVIDADE E ADAPTAÇÃO UI/UX
+           ========================================================================== */
         @media (max-width: 768px) {
-            .repo-content-layout {
-                grid-template-columns: 1fr;
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                top: 0;
+                bottom: 0;
+                z-index: 999;
+                box-shadow: 5px 0 15px rgba(0,0,0,0.5);
             }
-            .file-row {
-                grid-template-columns: 1.2fr 1fr;
+
+            .sidebar.open {
+                left: 0;
             }
-            .file-commit { display: none; }
-            .right-col {
-                order: -1;
+
+            .menu-toggle {
+                display: block; /* Revela botão de abrir menu no mobile */
             }
-            .actions-bar {
-                flex-direction: column;
-                align-items: stretch;
+
+            .toolbar {
+                padding: 12px 16px;
             }
-            .search-box {
-                max-width: 100%;
+
+            .search-container {
+                width: 100%; /* Busca ocupa largura total no mobile */
+                order: 3;
+            }
+
+            .file-grid {
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 12px;
             }
         }
     </style>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="nav-container nav-container-flex">
-            <div class="nav-left">
-                <i class="fa-solid fa-file-pdf logo"></i>
-                <span class="repo-owner">GovBR</span>
-                <span class="slash">/</span>
-                <span class="repo-name">formularios-inss-2026</span>
-                <span class="badge">Public</span>
-            </div>
-        </div>
-    </header>
-
-    <nav class="repo-navigation">
-        <div class="nav-container">
-            <button class="tab-btn active" data-tab="code">
-                <i class="fa-solid fa-folder-open"></i> Documentos
-            </button>
-            <button class="tab-btn" data-tab="updates">
-                <i class="fa-solid fa-clock-rotate-left"></i> Atualizações <span class="counter">2026</span>
-            </button>
-            <button class="tab-btn" data-tab="help">
-                <i class="fa-regular fa-circle-question"></i> Instruções de Envio
-            </button>
-        </div>
-    </nav>
-
-    <main class="main-container">
+    <div class="window-container">
         
-        <section id="code" class="tab-content active">
-            <div class="repo-content-layout">
-                
-                <div class="left-col">
-                    
-                    <div class="actions-bar">
-                        <div class="search-box">
-                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                            <input type="text" id="repo-search" class="search-input" placeholder="Buscar formulário ou benefício (ex: Idoso, Maternidade)...">
-                        </div>
-                        <button class="btn-zip" onclick="alert('Baixando pacote completo com todos os PDFs atualizados do INSS para 2026.')">
-                            <i class="fa-solid fa-file-zipper"></i> Baixar Todos (.zip)
+        <!-- BARRA LATERAL (Esquerda) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="nav-item active">
+                <i class="fa-solid fa-desktop"></i>
+                <span>Este Computador</span>
+            </div>
+            <div class="sidebar-title">Armazenamento</div>
+            <div class="nav-item">
+                <i class="fa-solid fa-folder"></i>
+                <span>Documentos</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-file-pdf" style="color: #f44336;"></i>
+                <span>Arquivos PDF</span>
+            </div>
+            <div class="nav-item">
+                <i class="fa-solid fa-clock"></i>
+                <span>Recentes</span>
+            </div>
+        </aside>
+
+        <!-- PAINEL PRINCIPAL (Direita) -->
+        <main class="main-panel">
+            
+            <!-- BARRA DE FERRAMENTAS -->
+            <header class="toolbar">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="menu-toggle" id="menu-btn"><i class="fa-solid fa-bars"></i></button>
+                    <div class="action-group">
+                        <button class="btn-action primary" id="new-folder-btn">
+                            <i class="fa-solid fa-folder-plus"></i> Nova Pasta
                         </button>
-                    </div>
-
-                    <div class="files-box">
-                        <div class="files-header">
-                            <div class="author-info">
-                                <span class="institution-tag">Dataprev / INSS</span>
-                                <span class="commit-msg" style="color: var(--text-primary); font-size: 13px;">Compilado Oficial de Modelos de Requerimentos</span>
-                            </div>
-                            <span class="commit-date" style="font-size: 12px;">Ref. Junho 2026</span>
-                        </div>
-                        
-                        <div class="files-body" id="files-list">
-                            <div class="file-row" data-name="requerimento aposentadoria por idade tempo de contribuicao">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> requ_aposentadoria_2026.pdf</div>
-                                <div class="file-commit">Requerimento de Aposentadoria (Idade/Tempo de Contribuição)</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="salario maternidade requerimento urbano rural">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> salario_maternidade_2026.pdf</div>
-                                <div class="file-commit">Pedido de Salário-Maternidade (Urbano ou Rural)</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="bpc loas idoso deficiencia beneficio assistencial">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> requerimento_bpc_loas.pdf</div>
-                                <div class="file-commit">Formulário de Benefício Assistencial (BPC - Idoso / Deficiência)</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="declaracao composicao familiar renda per capita">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> composicao_familiar_bpc.pdf</div>
-                                <div class="file-commit">Declaração de Composição e Renda Familiar para o CadÚnico</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="auxilio incapacidade temporaria doenca pericia medica">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> auxilio_incapacidade_doenca.pdf</div>
-                                <div class="file-commit">Requerimento de Auxílio por Incapacidade Temporária (Antigo Auxílio-Doença)</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="pensao por morte conjuge dependentes">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> pensao_por_morte_2026.pdf</div>
-                                <div class="file-commit">Requerimento de Pensão por Morte e Declaração de Dependentes</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                            <div class="file-row" data-name="procuracao inss representacao legal">
-                                <div class="file-name"><i class="fa-solid fa-file-pdf pdf-icon"></i> modelo_procuracao_inss.pdf</div>
-                                <div class="file-commit">Modelo de Procuração para Representação Legal e Recebimento</div>
-                                <div class="file-actions"><button class="btn-download" onclick="window.open('#')">Download PDF</button></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="readme-box">
-                        <div class="readme-header">
-                            <i class="fa-solid fa-book-open"></i> README.md
-                        </div>
-                        <div class="readme-body">
-                            <h1>📋 Central de Requerimentos INSS 2026</h1>
-                            
-                            <div class="alert-box">
-                                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Atenção:</strong> A partir de 2026, todos os formulários físicos devem conter obrigatoriamente o preenchimento digital ou letras de forma legíveis sem rasuras, acompanhados da validação do CPF do requerente.
-                            </div>
-
-                            <p>Este repositório reúne os arquivos oficiais em formato PDF editável necessários para a solicitação presencial (nas agências) ou para anexar digitalmente via plataforma <strong>Meu INSS</strong>.</p>
-                            
-                            <h3>💡 Como utilizar os documentos:</h3>
-                            <ul>
-                                <li>Faça o download do PDF correspondente ao serviço previdenciário ou assistencial desejado.</li>
-                                <li>Preencha os campos de identificação do segurado, terceiros (se houver) e canais de contato atualizados.</li>
-                                <li>Envie os anexos diretamente pelo aplicativo ou portal <code>meu.inss.gov.br</code> para acelerar a análise técnica da concessão.</li>
-                            </ul>
-                        </div>
+                        <button class="btn-action" id="upload-btn">
+                            <i class="fa-solid fa-file-upload"></i> Guardar PDF
+                        </button>
                     </div>
                 </div>
 
-                <aside class="right-col">
-                    <div class="about-section">
-                        <h3>Sobre o Repositório</h3>
-                        <p class="repo-desc">Hub Centralizado para triagem rápida de modelos de declaração e formulários do Instituto Nacional do Seguro Social.</p>
-                        <div class="about-item"><i class="fa-solid fa-globe"></i> <a href="https://www.gov.br/inss" target="_blank">gov.br/inss</a></div>
-                        <div class="about-item"><i class="fa-solid fa-shield-halved"></i> <span>Ambiente Seguro</span></div>
-                        <div class="about-item"><i class="fa-solid fa-check-double"></i> <span>Homologado 2026</span></div>
-                    </div>
-                    
-                    <div class="languages-section">
-                        <h3>Divisão por Categoria</h3>
-                        <div class="lang-bar">
-                            <span class="cat-prev" style="width: 55%"></span>
-                            <span class="cat-assist" style="width: 30%"></span>
-                            <span class="cat-declara" style="width: 15%"></span>
+                <!-- Input de arquivo nativo escondido -->
+                <input type="file" id="file-upload-input" accept=".pdf">
+
+                <!-- Barra de Busca -->
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-bar" class="search-input" placeholder="Pesquisar neste repositório...">
+                </div>
+            </header>
+
+            <!-- CONTEÚDO DOS ARQUIVOS -->
+            <section class="content-view">
+                <div class="file-grid" id="explorer-grid">
+                    <!-- Itens iniciais inseridos para demonstração -->
+                    <div class="file-item" data-type="folder" data-name="Contratos 2026">
+                        <div class="context-options">
+                            <button class="btn-opt" onclick="renameItem(this.parentNode.parentNode)"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-opt delete" onclick="deleteItem(this.parentNode.parentNode)"><i class="fa-solid fa-trash"></i></button>
                         </div>
-                        <ul class="lang-list">
-                            <li><span class="dot dot-prev"></span> Previdenciários (55%)</li>
-                            <li><span class="dot dot-assist"></span> Assistenciais / BPC (30%)</li>
-                            <li><span class="dot dot-declara"></span> Procurações e Declarações (15%)</li>
-                        </ul>
+                        <i class="fa-solid fa-folder item-icon folder"></i>
+                        <span class="item-name">Contratos 2026</span>
                     </div>
-                </aside>
 
-            </div>
-        </section>
+                    <div class="file-item" data-type="pdf" data-name="Imposto de Renda.pdf">
+                        <div class="context-options">
+                            <button class="btn-opt" onclick="renameItem(this.parentNode.parentNode)"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-opt delete" onclick="deleteItem(this.parentNode.parentNode)"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <i class="fa-solid fa-file-pdf item-icon pdf"></i>
+                        <span class="item-name">Imposto de Renda.pdf</span>
+                    </div>
+                </div>
 
-        <section id="updates" class="tab-content">
-            <div class="blank-state">
-                <i class="fa-solid fa-clock-rotate-left large-icon"></i>
-                <h2>Histórico de Mudanças em 2026</h2>
-                <p>Os formulários foram revisados para atender aos novos tetos de contribuição e regras de transição previdenciária estabelecidas para o ano corrente.</p>
-            </div>
-        </section>
+                <!-- Estado Vazio -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p>Esta pasta está vazia.</p>
+                </div>
+            </section>
+        </main>
+    </div>
 
-        <section id="help" class="tab-content">
-            <div class="blank-state">
-                <i class="fa-regular fa-circle-question large-icon"></i>
-                <h2>Passo a Passo para Envio Digital</h2>
-                <p>1. Acesse o Meu INSS > 2. Clique em "Novo Pedido" > 3. Digite o nome do benefício > 4. Anexe o formulário PDF preenchido e assinado junto aos seus documentos pessoais.</p>
-            </div>
-        </section>
-
-    </main>
-
+    <!-- ==========================================================================
+       LÓGICA JAVASCRIPT DE MANIPULAÇÃO DE ARQUIVOS VIRTUAIS
+       ========================================================================== */ -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Lógica das Abas (Tabs)
-            const tabs = document.querySelectorAll(".tab-btn");
-            const contents = document.querySelectorAll(".tab-content");
+            const grid = document.getElementById("explorer-grid");
+            const emptyState = document.getElementById("empty-state");
+            const searchBar = document.getElementById("search-bar");
+            const newFolderBtn = document.getElementById("new-folder-btn");
+            const uploadBtn = document.getElementById("upload-btn");
+            const fileInput = document.getElementById("file-upload-input");
+            const menuBtn = document.getElementById("menu-btn");
+            const sidebar = document.getElementById("sidebar");
 
-            tabs.forEach(tab => {
-                tab.addEventListener("click", () => {
-                    tabs.forEach(t => t.classList.remove("active"));
-                    tab.classList.add("active");
+            // Alternar estado visual vazio
+            function checkEmptyState() {
+                const visibleItems = grid.querySelectorAll(".file-item[style*='display: none']").length;
+                const totalItems = grid.querySelectorAll(".file-item").length;
+                
+                if (totalItems === 0 || totalItems === visibleItems) {
+                    emptyState.style.display = "flex";
+                } else {
+                    emptyState.style.display = "grid";
+                }
+            }
 
-                    contents.forEach(content => content.classList.remove("active"));
-                    
-                    const targetTab = tab.getAttribute("data-tab");
-                    const targetContent = document.getElementById(targetTab);
-                    if (targetContent) {
-                        targetContent.classList.add("active");
-                    }
-                });
+            // Criar Nova Pasta
+            newFolderBtn.addEventListener("click", () => {
+                const folderName = prompt("Digite o nome da nova pasta:", "Nova Pasta");
+                if (!folderName || folderName.trim() === "") return;
+
+                const folder = document.createElement("div");
+                folder.className = "file-item";
+                folder.setAttribute("data-type", "folder");
+                folder.setAttribute("data-name", folderName.trim());
+
+                folder.innerHTML = `
+                    <div class="context-options">
+                        <button class="btn-opt" onclick="renameItem(this.parentNode.parentNode)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-opt delete" onclick="deleteItem(this.parentNode.parentNode)"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <i class="fa-solid fa-folder item-icon folder"></i>
+                    <span class="item-name">${folderName.trim()}</span>
+                `;
+
+                grid.appendChild(folder);
+                setupSelectionEvent(folder);
+                checkEmptyState();
             });
 
-            // Lógica de Filtro / Busca em Tempo Real nos Formulários
-            const searchInput = document.getElementById("repo-search");
-            const fileRows = document.querySelectorAll("#files-list .file-row");
+            // Disparar clique do upload
+            uploadBtn.addEventListener("click", () => {
+                fileInput.click();
+            });
 
-            searchInput.addEventListener("input", (e) => {
+            // Simular armazenamento de arquivo PDF carregado
+            fileInput.addEventListener("change", (e) => {
+                if (e.target.files.length === 0) return;
+                
+                const file = e.target.files[0];
+                let fileName = file.name;
+
+                // Forçar extensão se necessário
+                if (!fileName.toLowerCase().endsWith('.pdf')) {
+                    fileName += '.pdf';
+                }
+
+                const fileItem = document.createElement("div");
+                fileItem.className = "file-item";
+                fileItem.setAttribute("data-type", "pdf");
+                fileItem.setAttribute("data-name", fileName);
+
+                fileItem.innerHTML = `
+                    <div class="context-options">
+                        <button class="btn-opt" onclick="renameItem(this.parentNode.parentNode)"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-opt delete" onclick="deleteItem(this.parentNode.parentNode)"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <i class="fa-solid fa-file-pdf item-icon pdf"></i>
+                    <span class="item-name">${fileName}</span>
+                `;
+
+                grid.appendChild(fileItem);
+                setupSelectionEvent(fileItem);
+                checkEmptyState();
+                
+                // Limpa o input para novos uploads do mesmo arquivo
+                fileInput.value = "";
+            });
+
+            // Seleção de itens clicados (efeito de foco ativo do Windows)
+            function setupSelectionEvent(item) {
+                item.addEventListener("click", (e) => {
+                    // Evita disparar se clicar nos botões de ação internos
+                    if (e.target.closest('.context-options')) return;
+                    
+                    document.querySelectorAll(".file-item").forEach(i => i.classList.remove("selected"));
+                    item.classList.add("selected");
+                });
+            }
+
+            // Aplicar nos itens estáticos iniciais
+            document.querySelectorAll(".file-item").forEach(setupSelectionEvent);
+
+            // Escopo Global para funções de linha de comando inline (Ações dos Cards)
+            window.deleteItem = function(item) {
+                if (confirm(`Tem certeza que deseja excluir "${item.getAttribute("data-name")}"?`)) {
+                    item.remove();
+                    checkEmptyState();
+                }
+            };
+
+            window.renameItem = function(item) {
+                const currentName = item.getAttribute("data-name");
+                const type = item.getAttribute("data-type");
+                let newName = prompt(`Renomear item:`, currentName);
+                
+                if (!newName || newName.trim() === "" || newName === currentName) return;
+                
+                newName = newName.trim();
+                
+                // Tratar extensão se for PDF
+                if (type === "pdf" && !newName.toLowerCase().endsWith(".pdf")) {
+                    newName += ".pdf";
+                }
+
+                item.setAttribute("data-name", newName);
+                item.querySelector(".item-name").textContent = newName;
+            };
+
+            // Filtragem / Busca Dinâmica
+            searchBar.addEventListener("input", (e) => {
                 const term = e.target.value.toLowerCase().trim();
+                const items = grid.querySelectorAll(".file-item");
 
-                fileRows.forEach(row => {
-                    const searchData = row.getAttribute("data-name");
-                    // Se o termo constar nos atributos de busca, exibe o arquivo, caso contrário oculta
-                    if (searchData.includes(term)) {
-                        row.style.display = "grid";
+                items.forEach(item => {
+                    const name = item.getAttribute("data-name").toLowerCase();
+                    if (name.includes(term)) {
+                        item.style.display = "flex";
                     } else {
-                        row.style.display = "none";
+                        item.style.display = "none";
                     }
                 });
+                checkEmptyState();
+            });
+
+            // Controle do Menu de hambúrguer para dispositivos móveis
+            menuBtn.addEventListener("click", (e) => {
+                sidebar.classList.toggle("open");
+                e.stopPropagation();
+            });
+
+            // Fecha menu lateral ao clicar fora (no mobile)
+            document.body.addEventListener("click", () => {
+                sidebar.classList.remove("open");
             });
         });
     </script>
